@@ -1,78 +1,148 @@
-
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/</loc>
-        <changefreq>always</changefreq>
-    </url>
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/anasayfa</loc>
-        <changefreq>always</changefreq>
-    </url>
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/kurumsal</loc>
-        <changefreq>always</changefreq>
-    </url>
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/islerimiz</loc>
-        <changefreq>always</changefreq>
-    </url>
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/haberler</loc>
-        <changefreq>always</changefreq>
-    </url>
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/iletisim</loc>
-        <changefreq>always</changefreq>
-    </url>
-
-    <!-- hizmetler -->
-        
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/katlanir-cam-balkon-sistemleri</loc>
-        <changefreq>always</changefreq>
-    </url>
-            
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/isi-camli-cam-balkon</loc>
-        <changefreq>always</changefreq>
-    </url>
-            
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/surgulu-cam-balkon-sistemleri</loc>
-        <changefreq>always</changefreq>
-    </url>
-            
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/yapistirmali-plise-perde</loc>
-        <changefreq>always</changefreq>
-    </url>
-            
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/kis-bahcesi-sistemleri</loc>
-        <changefreq>always</changefreq>
-    </url>
-            
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/giyotin-cam-balkon-sistemleri</loc>
-        <changefreq>always</changefreq>
-    </url>
-            
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/aluminyum-dograma-sistemleri</loc>
-        <changefreq>always</changefreq>
-    </url>
-            
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/aluminyum-korkuluk-sistemleri</loc>
-        <changefreq>always</changefreq>
-    </url>
-        
-    <!-- haberler -->
-        
-    <url>
-        <loc>https://kardeslercambalkon.com.tr/web-sitemiz-yenilendi</loc>
-        <changefreq>always</changefreq>
-    </url>
-        
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/frontend/img/logo/image.jpg</image:loc>
+      <image:title>Adana Kardeşler Cam Balkon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/slider/adana-cam-balkon-bg.jpg</image:loc>
+      <image:title>Adana Cam Balkon Sistemleri</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/kurumsal</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/hakkimizda/hakkimizda.jpg</image:loc>
+      <image:title>Kardeşler Cam Balkon Hakkımızda</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/islerimiz</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/galeri/240d4-kardesler-cam-balkon-1.jpg</image:loc>
+      <image:title>Adana Cam Balkon Uygulamaları</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/galeri/3b91f-kardesler-cam-balkon-2.jpg</image:loc>
+      <image:title>Çukurova Katlanır Cam Balkon</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/galeri/2e561-kardesler-cam-balkon-3.jpg</image:loc>
+      <image:title>Adana Isıcamlı Cam Balkon Projesi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/katlanir-cam-balkon-sistemleri</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/1.jpg</image:loc>
+      <image:title>Adana Katlanır Cam Balkon Sistemleri - Kardeşler Cam Balkon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/isi-camli-cam-balkon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/isi-camli-cam-balkon-sistemleri.jpg</image:loc>
+      <image:title>Adana Isı Camlı Cam Balkon - Kardeşler Cam Balkon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/surgulu-cam-balkon-sistemleri</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/surgulu-cam-balkon-sistemleri.jpg</image:loc>
+      <image:title>Adana Sürgülü Cam Balkon Sistemleri - Kardeşler Cam Balkon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/yapistirmali-plise-perde</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/yapistirmali-plise-perde.jpg</image:loc>
+      <image:title>Adana Yapıştırmalı Plise Perde - Kardeşler Cam Balkon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/kis-bahcesi-sistemleri</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/kis-bahcesi-cam-balkon-sistemleri.jpg</image:loc>
+      <image:title>Adana Kış Bahçesi Sistemleri - Kardeşler Cam Balkon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/giyotin-cam-balkon-sistemleri</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/giyotin-cam-balkon-sistemleri.jpg</image:loc>
+      <image:title>Adana Giyotin Cam Balkon Sistemleri - Kardeşler Cam Balkon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/aluminyum-dograma-sistemleri</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/aluminyum-dograma-sistemleri.jpg</image:loc>
+      <image:title>Adana Alüminyum Doğrama Sistemleri - Kardeşler Cam Balkon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/aluminyum-korkuluk-sistemleri</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/aluminyum-korkuluk-sistemleri.jpg</image:loc>
+      <image:title>Adana Alüminyum Korkuluk Sistemleri - Kardeşler Cam Balkon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/haberler</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/web-sitemiz-yenilendi</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/haberler/haber.png</image:loc>
+      <image:title>Kardeşler Cam Balkon Web Sitemiz Yenilendi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/iletisim</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
