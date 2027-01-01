@@ -3,7 +3,6 @@
   var pathname = window.location.pathname || "/";
   if (pathname.startsWith("/dashboard") || pathname.startsWith("/admin")) return;
 
-  var TENANT_ID = "kardeslercambalkon";
   var BASE =
     "https://firestore.googleapis.com/v1/projects/osgb-c8120/databases/(default)/documents/kardesler_cambalkon";
   var TELEMETRY_URL = BASE + "/telemetry_events/items";
@@ -28,6 +27,22 @@
     return "Masaüstü";
   }
 
+  function detectDistrict(text) {
+    var lower = String(text || "").toLowerCase();
+    var map = [
+      ["çukurova", "Çukurova"], ["cukurova", "Çukurova"], ["kenan evren", "Çukurova"], ["turgut özal", "Çukurova"], ["güzelyalı", "Çukurova"],
+      ["seyhan", "Seyhan"], ["yüreğir", "Yüreğir"], ["yuregir", "Yüreğir"],
+      ["sarıçam", "Sarıçam"], ["saricam", "Sarıçam"], ["ceyhan", "Ceyhan"],
+      ["kozan", "Kozan"], ["karaisalı", "Karaisalı"], ["imamoğlu", "İmamoğlu"],
+      ["karataş", "Karataş"], ["yumurtalık", "Yumurtalık"], ["pozantı", "Pozantı"],
+      ["feke", "Feke"], ["saimbeyli", "Saimbeyli"], ["tufanbeyli", "Tufanbeyli"], ["aladağ", "Aladağ"],
+    ];
+    for (var i = 0; i < map.length; i++) {
+      if (lower.indexOf(map[i][0]) !== -1) return map[i][1];
+    }
+    return "Çukurova / Adana";
+  }
+
   function detectSource() {
     try {
       var p = new URLSearchParams(window.location.search);
@@ -38,22 +53,22 @@
       if (!ref) return "Doğrudan Giriş (Direct)";
       var host = new URL(ref).hostname.toLowerCase().replace(/^www\./, "");
       if (
-        host.includes("kardeslercambalkon.") ||
-        host.includes("localhost") ||
-        host.includes("127.0.0.1")
+        host.indexOf("kardeslercambalkon.") !== -1 ||
+        host.indexOf("localhost") !== -1 ||
+        host.indexOf("127.0.0.1") !== -1
       ) {
         return "Site İçi Gezinme";
       }
-      if (host.includes("google.")) return "Google Organik Arama";
-      if (host.includes("bing.")) return "Bing Arama";
-      if (host.includes("yandex.")) return "Yandex Arama";
-      if (host.includes("instagram.")) return "Instagram";
-      if (host.includes("facebook.")) return "Facebook";
+      if (host.indexOf("google.") !== -1) return "Google Organik Arama";
+      if (host.indexOf("bing.") !== -1) return "Bing Arama";
+      if (host.indexOf("yandex.") !== -1) return "Yandex Arama";
+      if (host.indexOf("instagram.") !== -1) return "Instagram";
+      if (host.indexOf("facebook.") !== -1) return "Facebook";
       if (
-        host.includes("chatgpt.") ||
-        host.includes("openai.") ||
-        host.includes("perplexity.") ||
-        host.includes("claude.")
+        host.indexOf("chatgpt.") !== -1 ||
+        host.indexOf("openai.") !== -1 ||
+        host.indexOf("perplexity.") !== -1 ||
+        host.indexOf("claude.") !== -1
       ) {
         return "Yapay Zeka (ChatGPT / Perplexity)";
       }
@@ -66,7 +81,6 @@
   function pushEvent(type, label, targetUrl) {
     try {
       var fields = {
-        tenantId: { stringValue: TENANT_ID },
         type: { stringValue: type },
         label: { stringValue: String(label || "Etkinlik").slice(0, 140) },
         path: { stringValue: String(pathname || "/").slice(0, 240) },
@@ -111,7 +125,7 @@
     true
   );
 
-  // Wire #iletisimkayit forms straight to Cloud Firestore
+  // Wire all #iletisimkayit forms straight to Cloud Firestore -> Dashboard Inbox
   document.addEventListener("DOMContentLoaded", function () {
     var forms = document.querySelectorAll("#iletisimkayit");
     forms.forEach(function (form) {
@@ -121,22 +135,23 @@
         var phoneEl = form.querySelector('[name="telefon"]');
         var emailEl = form.querySelector('[name="email"]');
         var svcEl = form.querySelector('[name="hizmet"]');
-        var msgEl = form.querySelector('[name="mesaj"], textarea');
+        var msgEl = form.querySelector('[name="mesajiniz"], [name="mesaj"], textarea');
 
         var name = nameEl ? nameEl.value.trim() : "";
         var phone = phoneEl ? phoneEl.value.trim() : "";
         var email = emailEl ? emailEl.value.trim() : "";
         var svc = svcEl && svcEl.value && svcEl.value !== "0" ? svcEl.value.trim() : "Katlanır Cam Balkon Sistemleri";
-        var msg = msgEl ? msgEl.value.trim() : "Web sitesi teklif / geri arama talebi (" + svc + ")";
+        var msg = msgEl ? msgEl.value.trim() : "";
         if (!msg) msg = "Web sitesi teklif / geri arama talebi (" + svc + ")";
 
-        var statusBox = form.querySelector(".kcb-form-status");
+        var statusBox = form.querySelector("#sonuc, .kcb-form-status");
         if (!statusBox) {
           statusBox = document.createElement("div");
           statusBox.className = "kcb-form-status";
-          statusBox.style.cssText = "margin-top:12px;padding:12px 14px;border-radius:8px;font-size:14px;font-weight:600;";
           form.appendChild(statusBox);
         }
+        statusBox.style.cssText =
+          "margin-top:12px;padding:12px 14px;border-radius:8px;font-size:14px;font-weight:600;display:block;";
 
         if (name.length < 2 || phone.length < 5) {
           statusBox.style.background = "#fee2e2";
@@ -151,9 +166,12 @@
         statusBox.style.color = "#075985";
         statusBox.textContent = "Talebiniz gönderiliyor...";
 
+        var areaMatch = msg.match(/(\d+(?:[.,]\d+)?)\s*(?:m2|m²|metrekare)/i);
+        var estimatedArea = areaMatch ? parseFloat(areaMatch[1].replace(",", ".")) : 0;
+        if (isNaN(estimatedArea) || estimatedArea < 0 || estimatedArea > 10000) estimatedArea = 0;
+
         var payload = {
           fields: {
-            tenantId: { stringValue: TENANT_ID },
             name: { stringValue: name.slice(0, 160) },
             phone: { stringValue: phone.slice(0, 40) },
             email: { stringValue: email.slice(0, 200) },
@@ -162,9 +180,9 @@
             source: { stringValue: ("Web Form (" + pathname + ")").slice(0, 160) },
             status: { stringValue: "new" },
             priority: { stringValue: "normal" },
-            district: { stringValue: "Çukurova / Adana" },
+            district: { stringValue: detectDistrict(msg) },
             systemType: { stringValue: svc.slice(0, 120) },
-            estimatedAreaM2: { doubleValue: 0 },
+            estimatedAreaM2: { doubleValue: estimatedArea },
             quoteAmount: { doubleValue: 0 },
             paidAmount: { doubleValue: 0 },
             paymentMethod: { stringValue: "Havale / EFT" },

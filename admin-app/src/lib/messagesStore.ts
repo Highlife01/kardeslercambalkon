@@ -355,7 +355,6 @@ async function writePayloadDoc(docUrl: string, payload: unknown): Promise<boolea
       headers,
       body: JSON.stringify({
         fields: {
-          tenantId: { stringValue: KCB_TENANT_ID },
           payload: { stringValue: JSON.stringify(payload) },
           updatedAt: { stringValue: new Date().toISOString() },
         },
@@ -445,7 +444,6 @@ export async function submitB2BApplication(input: {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         fields: {
-          tenantId: { stringValue: KCB_TENANT_ID },
           companyName: { stringValue: input.companyName.trim().slice(0, 160) },
           country: { stringValue: (input.country || "International").trim().slice(0, 100) },
           city: { stringValue: (input.city || "-").trim().slice(0, 100) },
@@ -637,7 +635,6 @@ function inferAreaFromText(message: string): number {
 function toFirestoreFields(msg: Omit<IdealMessage, "id">) {
   return {
     fields: {
-      tenantId: { stringValue: KCB_TENANT_ID },
       name: { stringValue: msg.name || "" },
       phone: { stringValue: msg.phone || "" },
       email: { stringValue: msg.email || "" },
@@ -920,9 +917,6 @@ export async function updateContactMessage(
   }
 
   if (maskParams.length === 0) return true;
-
-  maskParams.push("updateMask.fieldPaths=tenantId");
-  fields.tenantId = { stringValue: KCB_TENANT_ID };
 
   try {
     const headers = await buildRequestHeaders(true);

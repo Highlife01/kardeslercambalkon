@@ -260,7 +260,6 @@ async function pushPublicTelemetryEvent(event: {
   if (typeof window === "undefined") return;
   try {
     const fields: Record<string, { stringValue: string }> = {
-      tenantId: { stringValue: KCB_TENANT_ID },
       type: { stringValue: event.type },
       label: { stringValue: event.label.slice(0, 140) || "Etkinlik" },
       path: { stringValue: (event.path || "/").slice(0, 240) },
@@ -472,7 +471,6 @@ async function persistAnalyticsToCloud(summary: VisitorAnalyticsSummary): Promis
       },
       body: JSON.stringify({
         fields: {
-          tenantId: { stringValue: KCB_TENANT_ID },
           payload: { stringValue: JSON.stringify(summary) },
           updatedAt: { stringValue: new Date().toISOString() },
         },

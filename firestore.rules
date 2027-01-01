@@ -187,17 +187,18 @@ service cloud.firestore {
     }
 
     function hasValidKcbTenantCreate() {
-      return request.resource.data.tenantId == 'kardeslercambalkon';
+      return !('tenantId' in request.resource.data)
+        || request.resource.data.tenantId == 'kardeslercambalkon';
     }
 
     function hasValidKcbTenantUpdate() {
-      return request.resource.data.tenantId == 'kardeslercambalkon'
-        && (!('tenantId' in resource.data) || request.resource.data.tenantId == resource.data.tenantId);
+      return (!('tenantId' in request.resource.data) || request.resource.data.tenantId == 'kardeslercambalkon')
+        && (!('tenantId' in resource.data) || !('tenantId' in request.resource.data) || request.resource.data.tenantId == resource.data.tenantId);
     }
 
     function isValidPublicKcbMessage() {
       let d = request.resource.data;
-      return d.keys().hasAll(['tenantId', 'name', 'phone', 'message', 'status', 'createdAt'])
+      return d.keys().hasAll(['name', 'phone', 'message', 'status', 'createdAt'])
         && d.keys().hasOnly([
           'tenantId', 'name', 'phone', 'email', 'subject', 'message', 'source',
           'status', 'priority', 'district', 'systemType',
@@ -205,7 +206,7 @@ service cloud.firestore {
           'paymentMethod', 'appointmentDate', 'assignedTeam',
           'notes', 'createdAt'
         ])
-        && d.tenantId == 'kardeslercambalkon'
+        && (!('tenantId' in d) || d.tenantId == 'kardeslercambalkon')
         && d.name is string && d.name.size() >= 2 && d.name.size() <= 160
         && d.phone is string && d.phone.size() >= 5 && d.phone.size() <= 40
         && d.message is string && d.message.size() >= 1 && d.message.size() <= 8000
@@ -228,13 +229,13 @@ service cloud.firestore {
 
     function isValidPublicKcbB2BApplication() {
       let d = request.resource.data;
-      return d.keys().hasAll(['tenantId', 'companyName', 'phone', 'tier', 'status', 'createdAt'])
+      return d.keys().hasAll(['companyName', 'phone', 'tier', 'status', 'createdAt'])
         && d.keys().hasOnly([
           'tenantId', 'companyName', 'country', 'city', 'contactPerson', 'phone',
           'email', 'vatNumber', 'tier', 'discountPercent', 'annualTargetEUR',
           'preferredSystems', 'incoterm', 'notes', 'status', 'createdAt'
         ])
-        && d.tenantId == 'kardeslercambalkon'
+        && (!('tenantId' in d) || d.tenantId == 'kardeslercambalkon')
         && d.companyName is string && d.companyName.size() >= 2 && d.companyName.size() <= 160
         && d.phone is string && d.phone.size() >= 5 && d.phone.size() <= 40
         && d.tier in ['standard', 'silver', 'gold', 'exclusive']
@@ -246,12 +247,12 @@ service cloud.firestore {
 
     function isValidPublicKcbTelemetryEvent() {
       let d = request.resource.data;
-      return d.keys().hasAll(['tenantId', 'type', 'label', 'path', 'timestamp'])
+      return d.keys().hasAll(['type', 'label', 'path', 'timestamp'])
         && d.keys().hasOnly([
           'tenantId', 'type', 'label', 'targetUrl', 'path', 'source',
           'device', 'lang', 'consent', 'sessionId', 'timestamp'
         ])
-        && d.tenantId == 'kardeslercambalkon'
+        && (!('tenantId' in d) || d.tenantId == 'kardeslercambalkon')
         && d.type in [
           'page_view', 'whatsapp_click', 'phone_click',
           'quote_click', 'form_submit', 'cta_click', 'consent_update'
