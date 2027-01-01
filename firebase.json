@@ -1,4 +1,7 @@
 {
+  "firestore": {
+    "rules": "firestore.rules"
+  },
   "hosting": {
     "site": "kardeslercambalkon",
     "public": ".",
@@ -7,11 +10,31 @@
       "firebase.json",
       ".firebaserc",
       ".gitignore",
+      "firestore.rules",
+      "admin-app/**",
       ".firebase/**",
       ".git/**",
       "**/.*",
       "**/node_modules/**",
       "scripts/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/dashboard",
+        "destination": "/dashboard/index.html"
+      },
+      {
+        "source": "/dashboard/**",
+        "destination": "/dashboard/index.html"
+      },
+      {
+        "source": "/admin",
+        "destination": "/dashboard/index.html"
+      },
+      {
+        "source": "/admin/**",
+        "destination": "/dashboard/index.html"
+      }
     ],
     "headers": [
       {
@@ -55,6 +78,36 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/@(dashboard|dashboard/**|admin|admin/**)",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "SAMEORIGIN"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
           }
         ]
       }

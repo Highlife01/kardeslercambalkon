@@ -1,0 +1,278 @@
+import {
+  browserSessionPersistence,
+  getRedirectResult,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  setPersistence,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signInWithRedirect,
+  signOut,
+  type User,
+} from "firebase/auth";
+import { firebaseAuth, googleProvider } from "@/lib/firebase";
+
+export const KCB_ADMIN_EMAIL = "cebrailkara@gmail.com";
+
+export interface KcbAuthSession {
+  idToken: string;
+  uid: string;
+  email: string;
+  displayName?: string;
+  photoURL?: string;
+  expiresAt: number;
+}
+
+let inMemorySession: KcbAuthSession | null = null;
+let persistenceReady: Promise<void> | null = null;
+
+function ensurePersistence(): Promise<void> {
+  if (!persistenceReady) {
+    persistenceReady = setPersistence(firebaseAuth, browserSessionPersistence).catch(
+      () => {}
+    );
+  }
+  return persistenceReady;
+}
+
+export function isAuthorizedKcbAdmin(user: User | null): boolean {
+  if (!user || !user.email) return false;
+  return (
+    user.email.trim().toLowerCase() === KCB_ADMIN_EMAIL.toLowerCase() &&
+    user.emailVerified === true
+  );
+}
+
+async function userToSession(user: User): Promise<KcbAuthSession> {
+  const tokenResult = await user.getIdTokenResult();
+  return {
+    idToken: tokenResult.token,
+    uid: user.uid,
+    email: user.email || KCB_ADMIN_EMAIL,
+    displayName: user.displayName || "Süper Admin",
+    photoURL: user.photoURL || undefined,
+    expiresAt: new Date(tokenResult.expirationTime).getTime(),
+  };
+}
+
+export function getCurrentAuthSession(): KcbAuthSession | null {
+  return inMemorySession;
+}
+
+export async function clearFirebaseSession(): Promise<void> {
+  inMemorySession = null;
+  try {
+    await signOut(firebaseAuth);
+  } catch {
+    // ignore
+  }
+}
+
+export async function getValidFirebaseIdToken(): Promise<string | null> {
+  const user = firebaseAuth.currentUser;
+  if (user && isAuthorizedKcbAdmin(user)) {
+    try {
+      const token = await user.getIdToken(false);
+      if (inMemorySession) {
+        inMemorySession.idToken = token;
+      }
+      return token;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+export async function restoreFirebaseSession(): Promise<{
+  session: KcbAuthSession | null;
+  error?: string;
+}> {
+  await ensurePersistence();
+
+  // Check if returning from signInWithRedirect
+  try {
+    const redirectRes = await getRedirectResult(firebaseAuth);
+    if (redirectRes?.user) {
+      if (!isAuthorizedKcbAdmin(redirectRes.user)) {
+        const badEmail = redirectRes.user.email || "bilinmeyen hesap";
+        await signOut(firebaseAuth);
+        return {
+          session: null,
+          error: `Yetkisiz hesap (${badEmail}). Bu yönetim paneli yalnızca ${KCB_ADMIN_EMAIL} Süper Admin hesabına açıktır.`,
+        };
+      }
+      const session = await userToSession(redirectRes.user);
+      inMemorySession = session;
+      return { session };
+    }
+  } catch (err) {
+    return {
+      session: null,
+      error:
+        err instanceof Error
+          ? `Google giriş hatası: ${err.message}`
+          : "Google giriş doğrulanamadı.",
+    };
+  }
+
+  return new Promise((resolve) => {
+    const unsub = onAuthStateChanged(firebaseAuth, async (user) => {
+      unsub();
+      if (!user) {
+        inMemorySession = null;
+        resolve({ session: null });
+        return;
+      }
+      if (!isAuthorizedKcbAdmin(user)) {
+        const badEmail = user.email || "bilinmeyen hesap";
+        await signOut(firebaseAuth).catch(() => {});
+        inMemorySession = null;
+        resolve({
+          session: null,
+          error: `Yetkisiz hesap (${badEmail}). Yalnızca ${KCB_ADMIN_EMAIL} giriş yapabilir.`,
+        });
+        return;
+      }
+      try {
+        const session = await userToSession(user);
+        inMemorySession = session;
+        resolve({ session });
+      } catch {
+        inMemorySession = null;
+        resolve({ session: null });
+      }
+    });
+  });
+}
+
+export async function signInWithGoogleAdmin(): Promise<{
+  ok: boolean;
+  session?: KcbAuthSession;
+  redirecting?: boolean;
+  error?: string;
+}> {
+  await ensurePersistence();
+  try {
+    const res = await signInWithPopup(firebaseAuth, googleProvider);
+    if (!isAuthorizedKcbAdmin(res.user)) {
+      const badEmail = res.user.email || "bilinmeyen hesap";
+      await signOut(firebaseAuth);
+      inMemorySession = null;
+      return {
+        ok: false,
+        error: `Yetkisiz hesap (${badEmail}). Bu panel yalnızca ${KCB_ADMIN_EMAIL} Süper Admin hesabına açıktır.`,
+      };
+    }
+    const session = await userToSession(res.user);
+    inMemorySession = session;
+    return { ok: true, session };
+  } catch (err: unknown) {
+    const code = (err as { code?: string })?.code || "";
+    if (code === "auth/popup-blocked") {
+      await signInWithRedirect(firebaseAuth, googleProvider);
+      return { ok: false, redirecting: true };
+    }
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+      return { ok: false, error: "Google giriş penceresi kapatıldı." };
+    }
+    if (code === "auth/unauthorized-domain") {
+      return {
+        ok: false,
+        error:
+          "Bu alan adı Firebase Authentication → Authorized Domains listesinde ekli değil. Lütfen alan adını Firebase Console'dan ekleyin.",
+      };
+    }
+    if (code === "auth/operation-not-allowed") {
+      return {
+        ok: false,
+        error:
+          "Firebase Console → Authentication → Sign-in method bölümünde Google sağlayıcısı aktif edilmelidir.",
+      };
+    }
+    const msg = err instanceof Error ? err.message : "Google giriş hatası";
+    return { ok: false, error: msg };
+  }
+}
+
+export async function signInWithFirebasePassword(
+  email: string,
+  password: string
+): Promise<{ ok: boolean; session?: KcbAuthSession; error?: string }> {
+  const normalizedEmail = email.trim().toLowerCase();
+  if (normalizedEmail !== KCB_ADMIN_EMAIL.toLowerCase()) {
+    return {
+      ok: false,
+      error: `Bu panel yalnızca ${KCB_ADMIN_EMAIL} Süper Admin hesabına açıktır.`,
+    };
+  }
+  await ensurePersistence();
+  try {
+    const res = await signInWithEmailAndPassword(
+      firebaseAuth,
+      normalizedEmail,
+      password
+    );
+    if (!isAuthorizedKcbAdmin(res.user)) {
+      await signOut(firebaseAuth);
+      return {
+        ok: false,
+        error:
+          "E-posta doğrulaması eksik veya yetkisiz kullanıcı kimliği — lütfen Google ile giriş yapın.",
+      };
+    }
+    const session = await userToSession(res.user);
+    inMemorySession = session;
+    return { ok: true, session };
+  } catch (err: unknown) {
+    const code = (err as { code?: string })?.code || "";
+    if (
+      code.includes("invalid-credential") ||
+      code.includes("wrong-password") ||
+      code.includes("user-not-found")
+    ) {
+      return {
+        ok: false,
+        error:
+          "E-posta veya şifre hatalı. Google ile Giriş Yap butonunu kullanabilir veya şifre sıfırlama e-postası gönderebilirsiniz.",
+      };
+    }
+    if (code.includes("too-many-requests")) {
+      return {
+        ok: false,
+        error: "Çok fazla hatalı deneme yapıldı. Lütfen biraz sonra yeniden deneyin.",
+      };
+    }
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Kimlik doğrulama hatası.",
+    };
+  }
+}
+
+export async function sendFirebasePasswordReset(
+  email: string
+): Promise<{ ok: boolean; message: string }> {
+  const normalizedEmail = email.trim().toLowerCase();
+  if (normalizedEmail !== KCB_ADMIN_EMAIL.toLowerCase()) {
+    return {
+      ok: false,
+      message: "Şifre sıfırlama yalnızca tanımlı Süper Admin adresi için kullanılabilir.",
+    };
+  }
+  try {
+    await sendPasswordResetEmail(firebaseAuth, normalizedEmail);
+    return {
+      ok: true,
+      message: `${normalizedEmail} adresine Firebase şifre sıfırlama bağlantısı gönderildi.`,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      message:
+        err instanceof Error
+          ? `Sıfırlama e-postası gönderilemedi: ${err.message}`
+          : "Sıfırlama e-postası gönderilemedi.",
+    };
+  }
+}

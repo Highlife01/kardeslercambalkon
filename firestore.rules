@@ -1,0 +1,281 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ═══════════════════════════════════════════════════════════════════
+    // A. MEVCUT OSGB-C8120 KURALLARI (BİREBİR KORUNMUŞTUR)
+    // ═══════════════════════════════════════════════════════════════════
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    function hasUserData() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function getUserData() {
+      return hasUserData() ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data : null;
+    }
+    function getTenantId() {
+      return hasUserData() ? getUserData().tenantId : 'no-tenant';
+    }
+    function getUserRole() {
+      return hasUserData() ? getUserData().role : 'personel';
+    }
+    function isAdminOrPatron() {
+      return getUserRole() in ['super_admin', 'patron', 'genel_mudur'];
+    }
+    function isHR() {
+      return getUserRole() == 'ik_mudur';
+    }
+    function isAccounting() {
+      return getUserRole() == 'muhasebe';
+    }
+
+    // Multi-tenant separation function
+    function belongsToTenant(resourceData) {
+      return resourceData == null ||
+             request.auth.token.email in ['cebrailkara@gmail.com', 'cebokar@gmail.com'] ||
+             resourceData.tenantId == getTenantId();
+    }
+
+    // Secure multi-tenant write protection function
+    function belongsToTenantWrite() {
+      return request.auth.token.email in ['cebrailkara@gmail.com', 'cebokar@gmail.com'] ||
+             ((resource == null || resource.data.tenantId == getTenantId()) &&
+              (request.resource == null || request.resource.data.tenantId == getTenantId()));
+    }
+
+    match /tenants/{tenantId} {
+      allow read: if isAuthenticated() && (request.auth.token.email in ['cebrailkara@gmail.com', 'cebokar@gmail.com'] || getTenantId() == tenantId);
+      allow write: if isAuthenticated() && (
+        request.auth.token.email in ['cebrailkara@gmail.com', 'cebokar@gmail.com'] ||
+        (resource == null && request.auth.uid != null) ||
+        (resource != null && resource.data.ownerId == request.auth.uid)
+      );
+    }
+
+    match /settings/{settingsId} {
+      allow read: if isAuthenticated() && (settingsId == 'status' || settingsId == getTenantId() + '_system' || settingsId == getTenantId() + '_forecast' || settingsId == getTenantId() + '_dailyAccrual' || settingsId == getTenantId() + '_financeSummary' || settingsId == getTenantId() + '_aiConfig');
+      allow write: if isAuthenticated() && isAdminOrPatron() && (settingsId == 'status' || settingsId.matches('^' + getTenantId() + '_.*'));
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (
+        request.auth.token.email in ['cebrailkara@gmail.com', 'cebokar@gmail.com'] ||
+        request.auth.uid == userId ||
+        belongsToTenant(resource.data)
+      );
+      allow write: if isAuthenticated() && (
+        request.auth.uid == userId ||
+        (isAdminOrPatron() && (resource == null || resource.data.tenantId == getTenantId()) && (request.resource == null || request.resource.data.tenantId == getTenantId())) ||
+        request.auth.token.email in ['cebrailkara@gmail.com', 'cebokar@gmail.com']
+      );
+    }
+
+    match /projects/{projectId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /employees/{employeeId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /timesheets/{timesheetId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /payrollLines/{payrollId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /payrollPeriods/{periodId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /aiAlerts/{alertId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /customerCompanies/{companyId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /visits/{visitId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /financeAccounts/{accountId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /moduleItems/{itemId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /attendanceGaps/{gapId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /leaveRequests/{requestId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /hrReports/{reportId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /arbitrationCases/{caseId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /employeeExitCases/{caseId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /banks/{bankId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /companyBankAccounts/{accountId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /salaryPaymentBatches/{batchId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /salaryPaymentBatchItems/{itemId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /reconciliations/{reconciliationId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    match /employeeBankAccountHistories/{historyId} {
+      allow read: if isAuthenticated() && belongsToTenant(resource.data);
+      allow write: if isAuthenticated() && belongsToTenantWrite();
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    // B. KARDEŞLER CAM BALKON — Tam İzole Namespace (`kardesler_cambalkon`)
+    //    Süper Admin: cebrailkara@gmail.com (Google Auth + email_verified)
+    // ═══════════════════════════════════════════════════════════════════
+    function isKardeslerSuperAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'cebrailkara@gmail.com';
+    }
+
+    function isValidPublicKcbMessage() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['name', 'phone', 'message', 'status', 'createdAt'])
+        && d.keys().hasOnly([
+          'name', 'phone', 'email', 'subject', 'message', 'source',
+          'status', 'priority', 'district', 'systemType',
+          'estimatedAreaM2', 'quoteAmount', 'paidAmount',
+          'paymentMethod', 'appointmentDate', 'assignedTeam',
+          'notes', 'createdAt'
+        ])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 160
+        && d.phone is string && d.phone.size() >= 5 && d.phone.size() <= 40
+        && d.message is string && d.message.size() >= 1 && d.message.size() <= 8000
+        && d.status == 'new'
+        && (!('email' in d) || (d.email is string && d.email.size() <= 200))
+        && (!('subject' in d) || (d.subject is string && d.subject.size() <= 240))
+        && (!('source' in d) || (d.source is string && d.source.size() <= 160))
+        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 2000))
+        && (!('quoteAmount' in d) || d.quoteAmount == 0)
+        && (!('paidAmount' in d) || d.paidAmount == 0);
+    }
+
+    function isValidPublicKcbB2BApplication() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['companyName', 'phone', 'tier', 'status', 'createdAt'])
+        && d.keys().hasOnly([
+          'companyName', 'country', 'city', 'contactPerson', 'phone',
+          'email', 'vatNumber', 'tier', 'discountPercent', 'annualTargetEUR',
+          'preferredSystems', 'incoterm', 'notes', 'status', 'createdAt'
+        ])
+        && d.companyName is string && d.companyName.size() >= 2 && d.companyName.size() <= 160
+        && d.phone is string && d.phone.size() >= 5 && d.phone.size() <= 40
+        && d.tier in ['standard', 'silver', 'gold', 'exclusive']
+        && d.status == 'pending'
+        && (!('email' in d) || (d.email is string && d.email.size() <= 200))
+        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 2000));
+    }
+
+    function isValidPublicKcbTelemetryEvent() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['type', 'label', 'path', 'timestamp'])
+        && d.keys().hasOnly([
+          'type', 'label', 'targetUrl', 'path', 'source',
+          'device', 'lang', 'consent', 'sessionId', 'timestamp'
+        ])
+        && d.type in [
+          'page_view', 'whatsapp_click', 'phone_click',
+          'quote_click', 'form_submit', 'cta_click', 'consent_update'
+        ]
+        && d.label is string && d.label.size() >= 1 && d.label.size() <= 140
+        && d.path is string && d.path.size() >= 1 && d.path.size() <= 240
+        && d.timestamp is string && d.timestamp.size() <= 40
+        && (!('sessionId' in d) || (d.sessionId is string && d.sessionId.size() <= 64))
+        && (!('targetUrl' in d) || (d.targetUrl is string && d.targetUrl.size() <= 300));
+    }
+
+    match /kardesler_cambalkon/messages/items/{itemId} {
+      allow create: if isKardeslerSuperAdmin() || isValidPublicKcbMessage();
+      allow read, update, delete: if isKardeslerSuperAdmin();
+    }
+
+    match /kardesler_cambalkon/b2b_applications/items/{appId} {
+      allow create: if isKardeslerSuperAdmin() || isValidPublicKcbB2BApplication();
+      allow read, update, delete: if isKardeslerSuperAdmin();
+    }
+
+    match /kardesler_cambalkon/telemetry_events/items/{eventId} {
+      allow create: if isKardeslerSuperAdmin() || isValidPublicKcbTelemetryEvent();
+      allow read, delete: if isKardeslerSuperAdmin();
+      allow update: if false;
+    }
+
+    match /kardesler_cambalkon/system_prices_doc {
+      allow read: if true;
+      allow write: if isKardeslerSuperAdmin();
+    }
+
+    match /kardesler_cambalkon/visitor_analytics_v1 {
+      allow read, write: if isKardeslerSuperAdmin();
+    }
+
+    match /kardesler_cambalkon/suppliers_doc {
+      allow read, write: if isKardeslerSuperAdmin();
+    }
+
+    match /kardesler_cambalkon/b2b_partners_doc {
+      allow read, write: if isKardeslerSuperAdmin();
+    }
+
+    match /kardesler_cambalkon/{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
