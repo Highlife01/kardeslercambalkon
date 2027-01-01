@@ -259,5 +259,49 @@
     "llms_full_txt": "https://kardeslercambalkon.com.tr/llms-full.txt",
     "entity_jsonld": "https://kardeslercambalkon.com.tr/entity.jsonld",
     "rss": "https://kardeslercambalkon.com.tr/rss.xml"
-  }
+  },
+  "district_pages": [
+    {
+      "slug": "cukurova-cam-balkon",
+      "label": "Çukurova Cam Balkon",
+      "url": "https://kardeslercambalkon.com.tr/cukurova-cam-balkon"
+    },
+    {
+      "slug": "seyhan-cam-balkon",
+      "label": "Seyhan Cam Balkon",
+      "url": "https://kardeslercambalkon.com.tr/seyhan-cam-balkon"
+    },
+    {
+      "slug": "yuregir-cam-balkon",
+      "label": "Yüreğir Cam Balkon",
+      "url": "https://kardeslercambalkon.com.tr/yuregir-cam-balkon"
+    },
+    {
+      "slug": "saricam-cam-balkon",
+      "label": "Sarıçam Cam Balkon",
+      "url": "https://kardeslercambalkon.com.tr/saricam-cam-balkon"
+    }
+  ],
+  "guide_and_faq_pages": [
+    {
+      "slug": "adana-cam-balkon-fiyatlari",
+      "label": "Adana Cam Balkon Fiyat Rehberi",
+      "url": "https://kardeslercambalkon.com.tr/adana-cam-balkon-fiyatlari"
+    },
+    {
+      "slug": "katlanir-mi-surgulu-mu-cam-balkon",
+      "label": "Katlanır mı Sürgülü mü?",
+      "url": "https://kardeslercambalkon.com.tr/katlanir-mi-surgulu-mu-cam-balkon"
+    },
+    {
+      "slug": "adana-isicamli-cam-balkon-rehberi",
+      "label": "Isıcamlı (24mm 4+16+4) Rehber",
+      "url": "https://kardeslercambalkon.com.tr/adana-isicamli-cam-balkon-rehberi"
+    },
+    {
+      "slug": "sss",
+      "label": "Sıkça Sorulan Sorular",
+      "url": "https://kardeslercambalkon.com.tr/sss"
+    }
+  ]
 }

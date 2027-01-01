@@ -124,6 +124,54 @@
     </image:image>
   </url>
   <url>
+    <loc>https://kardeslercambalkon.com.tr/cukurova-cam-balkon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/seyhan-cam-balkon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/yuregir-cam-balkon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/saricam-cam-balkon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/adana-cam-balkon-fiyatlari</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/katlanir-mi-surgulu-mu-cam-balkon</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/adana-isicamli-cam-balkon-rehberi</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kardeslercambalkon.com.tr/sss</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://kardeslercambalkon.com.tr/haberler</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -136,13 +184,13 @@
     <priority>0.5</priority>
     <image:image>
       <image:loc>https://kardeslercambalkon.com.tr/assets/uploads/catalog/haberler/haber.png</image:loc>
-      <image:title>Kardeşler Cam Balkon Web Sitemiz Yenilendi</image:title>
+      <image:title>Web Sitemiz Yenilendi</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://kardeslercambalkon.com.tr/iletisim</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
 </urlset>
