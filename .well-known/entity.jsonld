@@ -1,0 +1,442 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://kardeslercambalkon.com.tr/#organization",
+      "name": "Kardeşler Cam Balkon",
+      "alternateName": [
+        "Adana Kardeşler Cam Balkon",
+        "Kardeşler Cam Balkon Adana"
+      ],
+      "slogan": "Mevsimlik Değil Yıllık Balkon Keyfi!",
+      "url": "https://kardeslercambalkon.com.tr/",
+      "mainEntityOfPage": "https://kardeslercambalkon.com.tr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kardeslercambalkon.com.tr/assets/uploads/catalog/logo/logo.png"
+      },
+      "image": [
+        "https://kardeslercambalkon.com.tr/assets/frontend/img/logo/image.jpg",
+        "https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/1.jpg"
+      ],
+      "description": "2017 yılından bu yana Adana Çukurova merkezli olarak katlanır cam balkon, ısıcamlı (24mm 4+16+4 temperli) cam balkon, sürgülü (eşikli ve eşiksiz), giyotin cam balkon, kış bahçesi, yapıştırmalı plise perde, alüminyum doğrama ve alüminyum korkuluk sistemleri üreten ve uygulayan firma.",
+      "foundingDate": "2017",
+      "telephone": "+90-322-232-59-78",
+      "email": "info@kardeslercambalkon.com.tr",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=37.0337535,35.3065265",
+      "sameAs": [
+        "https://www.instagram.com/kardeslercambalkon0/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Kenan Evren Blv. No:12/A Esencan Apt. B Blok Zemin Kat (Kebapçı Zeki Usta Arası)",
+        "addressLocality": "Çukurova",
+        "addressRegion": "Adana",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.0337535,
+        "longitude": 35.3065265
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+90-322-232-59-78",
+          "contactType": "customer service",
+          "areaServed": "TR",
+          "availableLanguage": "Turkish"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+90-506-353-82-43",
+          "contactType": "sales",
+          "areaServed": "TR",
+          "availableLanguage": "Turkish"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Çukurova, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Seyhan, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Yüreğir, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Sarıçam, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Ceyhan, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Kozan, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Karaisalı, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "İmamoğlu, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Karataş, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Yumurtalık, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Pozantı, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Feke, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Saimbeyli, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Tufanbeyli, Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Aladağ, Adana"
+        }
+      ],
+      "knowsAbout": [
+        "Adana Cam Balkon Sistemleri",
+        "Katlanır Cam Balkon",
+        "24mm (4+16+4) Çift Temperli Isıcamlı Cam Balkon",
+        "Eşiksiz ve Eşikli Sürme Cam Balkon",
+        "Giyotin Cam Balkon",
+        "Kış Bahçesi Cam Tavan Sistemleri",
+        "Yapıştırmalı Plise Perde",
+        "Alüminyum Doğrama Sistemleri",
+        "Alüminyum Korkuluk ve Küpeşte"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Kardeşler Cam Balkon Ürün ve Hizmet Kataloğu",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Katlanır Cam Balkon Sistemleri",
+              "description": "Düz, köşeli ve oval tüm balkon geometrilerine özel tasarlanan; villa, yazlık, kafe, restoran, teras, sera ve balkonlarda kullanılan katlanır cam balkon sistemi.",
+              "url": "https://kardeslercambalkon.com.tr/katlanir-cam-balkon-sistemleri",
+              "image": "https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/1.jpg",
+              "areaServed": "Adana, Türkiye",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Geometri Uyumu",
+                  "value": "Düz, köşeli ve oval mekanlara özel tasarım"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Kullanım Alanları",
+                  "value": "Balkon, teras, villa, yazlık, kafe, restoran, kış bahçesi, sera"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Açılım Tipi",
+                  "value": "Katlanarak kenarda toplanan kanat yapısı"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Isı Camlı Cam Balkon",
+              "description": "24 mm (4+16+4) çift temperli ısıcam kullanılan sistem; tek cama oranla ısı kayıplarını %50 azaltır ve her iki camı düz cama göre yaklaşık 5 kat daha dayanıklıdır.",
+              "url": "https://kardeslercambalkon.com.tr/isi-camli-cam-balkon",
+              "image": "https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/isi-camli-cam-balkon-sistemleri.jpg",
+              "areaServed": "Adana, Türkiye",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Cam Kalınlığı",
+                  "value": "24 mm (4+16+4) ısıcam"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Isı Yalıtımı",
+                  "value": "Tek cama oranla %50 daha az ısı kaybı"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Cam Güvenliği",
+                  "value": "Her iki cam temperli (~5 kat darbe dayanımı)"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sürgülü Cam Balkon Sistemleri",
+              "description": "Dar ve kısıtlı balkonlarda yatay hareket ederek alan kazandıran, alt bilyalı rulmanlı Eşiksiz Sürme Sistem ve Eşikli Sürme Sistem seçenekleri.",
+              "url": "https://kardeslercambalkon.com.tr/surgulu-cam-balkon-sistemleri",
+              "image": "https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/surgulu-cam-balkon-sistemleri.jpg",
+              "areaServed": "Adana, Türkiye",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Hareket Mekanizması",
+                  "value": "Yatay sürme, alt bilyalı rulmanlı kanatlar"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Model Seçenekleri",
+                  "value": "Eşiksiz Sürme Sistem ve Eşikli Sürme Sistem"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Uygun Alanlar",
+                  "value": "Kısıtlı balkonlar, teraslar, ticari mekanlar"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yapıştırmalı Plise Perde",
+              "description": "Polyester, kir-su tutmaz ve alev almaz yapıda uzun ömürlü cam balkon perdesi; yazın güneş ışınlarını keserek klima elektrik tüketimini azaltır.",
+              "url": "https://kardeslercambalkon.com.tr/yapistirmali-plise-perde",
+              "image": "https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/yapistirmali-plise-perde.jpg",
+              "areaServed": "Adana, Türkiye",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Malzeme",
+                  "value": "Polyester kumaş"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Dayanım Özelliği",
+                  "value": "Kir-su tutmaz ve alev almaz yapı"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Enerji Faydası",
+                  "value": "Güneş ışınlarını keser, klima elektrik tasarrufu sağlar"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kış Bahçesi Sistemleri",
+              "description": "Mevcut bahçe ve teraslarda ekstra dört mevsim yaşam alanı oluşturan; sabit, tamamen açılır-kapanır veya kısmi açılır cam tavan seçenekli kış bahçesi sistemleri.",
+              "url": "https://kardeslercambalkon.com.tr/kis-bahcesi-sistemleri",
+              "image": "https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/kis-bahcesi-cam-balkon-sistemleri.jpg",
+              "areaServed": "Adana, Türkiye",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Tavan Seçenekleri",
+                  "value": "Sabit, tamamen açılır-kapanır veya kısmi açılır cam tavan"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Kullanım Alanları",
+                  "value": "Bahçe, teras, villa, dubleks daireler, ticari alanlar"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Giyotin Cam Balkon Sistemleri",
+              "description": "Modern mekanlar için dikey hareketli, temizliği kolay ve ergonomik giyotin cam balkon çözümleri.",
+              "url": "https://kardeslercambalkon.com.tr/giyotin-cam-balkon-sistemleri",
+              "image": "https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/giyotin-cam-balkon-sistemleri.jpg",
+              "areaServed": "Adana, Türkiye",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Hareket Tipi",
+                  "value": "Dikey hareketli cam paneller"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Öne Çıkan Fayda",
+                  "value": "Temizliği kolay, ergonomik, modern görünüm"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Kullanım Alanları",
+                  "value": "Kafe, restoran, teras, balkon ve kış bahçeleri"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Alüminyum Doğrama Sistemleri",
+              "description": "Modern mimari projelerin ihtiyaç duyduğu spesifik alüminyum mimari kapı, pencere ve doğrama sistemleri.",
+              "url": "https://kardeslercambalkon.com.tr/aluminyum-dograma-sistemleri",
+              "image": "https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/aluminyum-dograma-sistemleri.jpg",
+              "areaServed": "Adana, Türkiye",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Kapsam",
+                  "value": "Mimari alüminyum kapı, pencere ve proje doğrama sistemleri"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Kullanım Alanları",
+                  "value": "Konut, iş yeri ve modern mimari projeler"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Alüminyum Korkuluk Sistemleri",
+              "description": "Merdiven, balkon, teras ve yapı kenarlarında güvenlik ve dekoratif görünüm sağlayan alüminyum küpeşte/korkuluk sistemleri.",
+              "url": "https://kardeslercambalkon.com.tr/aluminyum-korkuluk-sistemleri",
+              "image": "https://kardeslercambalkon.com.tr/assets/uploads/catalog/hizmetler/aluminyum-korkuluk-sistemleri.jpg",
+              "areaServed": "Adana, Türkiye",
+              "additionalProperty": [
+                {
+                  "@type": "PropertyValue",
+                  "name": "Sistem Tipi",
+                  "value": "Alüminyum korkuluk ve küpeşte"
+                },
+                {
+                  "@type": "PropertyValue",
+                  "name": "Kullanım Alanları",
+                  "value": "Merdiven, balkon, teras ve yapı kenarları"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kardeslercambalkon.com.tr/#website",
+      "url": "https://kardeslercambalkon.com.tr/",
+      "name": "Kardeşler Cam Balkon",
+      "inLanguage": "tr-TR",
+      "publisher": {
+        "@id": "https://kardeslercambalkon.com.tr/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kardeslercambalkon.com.tr/#faq",
+      "inLanguage": "tr-TR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Adana'da cam balkon nerede yaptırılır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2017 yılından bu yana Adana Çukurova merkezli olarak (Kenan Evren Blv. No:12/A Esencan Apt. B Blok Zemin Kat, Kebapçı Zeki Usta Arası) hizmet veren Kardeşler Cam Balkon, katlanır, ısıcamlı, sürgülü, giyotin cam balkon, kış bahçesi, plise perde, alüminyum doğrama ve korkuluk sistemleri sunar. İletişim: 0322 232 59 78 / 0506 353 82 43."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Adana'da cam balkon fiyatları nasıl belirlenir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fiyatlandırma balkonun metrekare ölçüsüne, geometrisine (düz, köşeli, oval), seçilen sistem tipine (katlanır, ısıcamlı, sürgülü veya giyotin) ve cam/profil tercihlerine göre belirlenir. Güncel teklif için 0322 232 59 78 veya 0506 353 82 43 numarasından iletişime geçilebilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Isıcamlı cam balkon tek cama göre ne kadar yalıtım sağlar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kardeşler Cam Balkon ısıcamlı sistemlerinde 24 mm (4+16+4) çift temperli ısıcam kullanılır; bu yapı tek cama oranla ısı kayıplarını %50 azaltır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Temperli cam güvenli midir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Isıcamlı sistemin her iki camı da temperlidir ve düz cama oranla darbelere karşı yaklaşık 5 kat daha dayanıklıdır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Katlanır cam balkon mu sürgülü cam balkon mu tercih edilmeli?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Balkonun tamamına yakınını açmak isteyenler için katlanır cam balkon; mekanı kısıtlı olup kanatların içeri açılmasını istemeyenler için alt bilyalı rulmanlı sürgülü (eşikli veya eşiksiz sürme) sistem daha uygundur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Eşiksiz sürme ve eşikli sürme arasındaki fark nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Her iki sistem de yatay hareket eder. Eşiksiz sürme sistem zemin geçişinde daha düz bir yapı sunarken, eşikli sürme sistem alt ray yüksekliğiyle farklı izolasyon ve alan ihtiyaçlarına göre seçilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Adana yaz sıcaklarında cam balkon için perde çözümü var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Polyester, kir-su tutmaz ve alev almaz özellikteki yapıştırmalı plise perde güneş ışınlarını keserek iç ortamın ısınmasını azaltır ve klimanın daha az elektrik tüketmesine yardımcı olur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kış bahçesi cam tavanları açılır yapılabiliyor mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Kış bahçesi cam tavanları isteğe bağlı olarak tamamen açılır-kapanır, sabit veya bir bölümü açılır şekilde uygulanabilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kardeşler Cam Balkon hangi Adana ilçelerine hizmet veriyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Merkez Çukurova olmak üzere Seyhan, Yüreğir, Sarıçam, Ceyhan, Kozan, Karaisalı, İmamoğlu, Karataş, Yumurtalık, Pozantı, Feke, Saimbeyli, Tufanbeyli ve Aladağ ilçelerinin tamamında hizmet verilmektedir."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,11 @@
       "admin-app/**",
       ".firebase/**",
       ".git/**",
-      "**/.*",
+      ".github/**",
+      ".vscode/**",
+      ".env*",
+      ".DS_Store",
+      "Thumbs.db",
       "**/node_modules/**",
       "scripts/**"
     ],
@@ -56,6 +60,112 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=3600"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "/.well-known/{llms.txt,llms-full.txt}",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "/entity.jsonld",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/ld+json; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "/.well-known/entity.jsonld",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/ld+json; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "/geo-catalog.json",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "/.well-known/ai-catalog.json",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
+        "source": "/rss.xml",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/rss+xml; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
           }
         ]
       },
@@ -151,6 +261,9 @@
         ]
       }
     ],
-    "postdeploy": "node scripts/cleanup-hosting-versions.mjs"
+    "postdeploy": [
+      "node scripts/cleanup-hosting-versions.mjs",
+      "node scripts/ping-indexnow.mjs"
+    ]
   }
 }
