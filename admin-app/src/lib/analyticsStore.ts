@@ -851,7 +851,7 @@ export function saveCookieConsentDecision(
 
   if (typeof window !== "undefined") {
     window.dispatchEvent(
-      new CustomEvent("ideal-cookie-consent-updated", { detail: prefs })
+      new CustomEvent("kcb-cookie-consent-updated", { detail: prefs })
     );
   }
 

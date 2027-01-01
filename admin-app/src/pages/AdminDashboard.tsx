@@ -480,7 +480,7 @@ const AdminDashboard: React.FC = () => {
     paidAmount: "0",
     priority: "normal" as MessagePriority,
     appointmentDate: "",
-    assignedTeam: "Ekip 1 - Çukurova & Güzelyalı Keşif",
+    assignedTeam: "Ekip 1 - Çukurova & Kenan Evren Keşif",
     message: "",
   });
 
@@ -499,7 +499,7 @@ const AdminDashboard: React.FC = () => {
     return formatLocalDateTimeInput(tomorrow);
   });
   const [calTeam, setCalTeam] = useState<string>(
-    "Ekip 1 - Çukurova & Güzelyalı Keşif"
+    "Ekip 1 - Çukurova & Kenan Evren Keşif"
   );
   const [visitorAnalytics, setVisitorAnalytics] =
     useState<VisitorAnalyticsSummary>(() => getVisitorAnalytics());
@@ -1441,7 +1441,7 @@ const AdminDashboard: React.FC = () => {
       paidAmount: "0",
       priority: "normal",
       appointmentDate: "",
-      assignedTeam: "Ekip 1 - Çukurova & Güzelyalı Keşif",
+      assignedTeam: "Ekip 1 - Çukurova & Kenan Evren Keşif",
       message: "",
     });
     toast({
@@ -1613,8 +1613,8 @@ const AdminDashboard: React.FC = () => {
         <div class="header">
           <div class="brand">
             <h1>KARDEŞLER CAM BALKON &amp; KIŞ BAHÇESİ SİSTEMLERİ</h1>
-            <p>Kardeşler Cam Balkon Teknolojileri &amp; Tiara Isıcamlı Sistemler Üretim ve Uygulama Merkezi</p>
-            <p>Adana (Çukurova / Seyhan) | Tel &amp; WhatsApp: 0506 353 82 43 | info@kardeslercambalkon.com.tr</p>
+            <p>Kardeşler Cam Balkon &amp; Isıcamlı Sistemler Üretim ve Uygulama Merkezi</p>
+            <p>Adana (Çukurova — Kenan Evren Blv. No:12/A) | Tel: 0322 232 59 78 | WhatsApp: 0506 353 82 43 | info@kardeslercambalkon.com.tr</p>
           </div>
           <div class="meta">
             <div><strong>TEKLİF NO: ${quoteNo}</strong></div>
@@ -1820,7 +1820,7 @@ const AdminDashboard: React.FC = () => {
 
   const handleExportCsv = () => {
     downloadCsvFile(
-      `ideal-crm-muhasebe-rapor-${new Date().toISOString().slice(0, 10)}.csv`,
+      `kardesler-crm-muhasebe-rapor-${new Date().toISOString().slice(0, 10)}.csv`,
       [
         "Tarih",
         "Ad Soyad",
@@ -1864,7 +1864,7 @@ const AdminDashboard: React.FC = () => {
 
   const handleExportAccountingCsv = () => {
     downloadCsvFile(
-      `ideal-tedarikci-odemeler-${new Date().toISOString().slice(0, 10)}.csv`,
+      `kardesler-tedarikci-odemeler-${new Date().toISOString().slice(0, 10)}.csv`,
       [
         "Tedarikçi / Firma",
         "Kategori",
@@ -1892,7 +1892,7 @@ const AdminDashboard: React.FC = () => {
 
   const handleExportB2BCsv = () => {
     downloadCsvFile(
-      `ideal-b2b-partnerler-${new Date().toISOString().slice(0, 10)}.csv`,
+      `kardesler-b2b-partnerler-${new Date().toISOString().slice(0, 10)}.csv`,
       [
         "Firma",
         "Ülke",
@@ -1938,7 +1938,7 @@ const AdminDashboard: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `ideal-cambalkon-yedek-${new Date()
+    link.download = `kardesler-cambalkon-yedek-${new Date()
       .toISOString()
       .slice(0, 10)}.json`;
     link.click();
@@ -3111,7 +3111,7 @@ const AdminDashboard: React.FC = () => {
                               supplierName: e.target.value,
                             })
                           }
-                          placeholder="Örn: Aslanlar Cam / Özkol Alüminyum"
+                          placeholder="Örn: Temperli Cam / Alüminyum Profil Tedarikçisi"
                           className="bg-slate-950 border-white/15 text-white h-9 text-xs"
                         />
                       </div>
@@ -4986,7 +4986,7 @@ const AdminDashboard: React.FC = () => {
                               rows={3}
                               value={noteDraft}
                               onChange={(e) => setNoteDraft(e.target.value)}
-                              placeholder="Örn: Çukurova Güzelyalı 600x400cm Bioklimatik + 3 cephe giyotin cam. Yarısı peşin alındı..."
+                              placeholder="Örn: Çukurova Kenan Evren 600x400cm Isı Camlı Cam Balkon. Yarısı peşin alındı..."
                               className="bg-slate-900 border-white/15 text-white text-xs resize-none"
                             />
                           </div>
@@ -5953,7 +5953,7 @@ const AdminDashboard: React.FC = () => {
                     Akıllı Kış Bahçesi &amp; Cam Balkon Teklif Hesaplayıcı (CPQ)
                   </CardTitle>
                   <CardDescription className="text-xs text-slate-400">
-                    Kardeşler Cam Balkon &amp; Tiara Isıcam sistemleri için m², motor, LED ve aksesuar maliyetlerini hesaplayıp resmi PDF teklif oluşturun.
+                    Kardeşler Cam Balkon sistemleri için m², motor, LED ve aksesuar maliyetlerini hesaplayıp resmi PDF teklif oluşturun.
                   </CardDescription>
                 </CardHeader>
 
@@ -7587,7 +7587,7 @@ const AdminDashboard: React.FC = () => {
                     region: "3. Türk Cumhuriyetleri & Kafkasya",
                     countries: "Azerbaycan, Kazakistan, Özbekistan, Gürcistan",
                     focus:
-                      "Tiara Isıcamlı Cam Balkon, Kış Bahçesi, Motorlu Tente (PR 1001)",
+                      "Isı Camlı Cam Balkon, Katlanır Cam Balkon, Kış Bahçesi Sistemleri",
                     currency: "USD ($) / EUR (€)",
                     advantage:
                       "Doğrudan lojistik koridor, Türkçe/Rusça/Azerbaycan diliyle hızlı bayi ağı.",
@@ -7815,15 +7815,15 @@ const AdminDashboard: React.FC = () => {
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950 border border-white/10 flex justify-between">
-                    <span className="text-slate-400">Kurumsal E-posta 1:</span>
+                    <span className="text-slate-400">Kurumsal E-posta:</span>
                     <span className="font-bold text-sky-400">
                       info@kardeslercambalkon.com.tr
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950 border border-white/10 flex justify-between">
-                    <span className="text-slate-400">Kurumsal E-posta 2:</span>
-                    <span className="font-bold text-sky-400">
-                      idealalimunyum@outlook.com
+                    <span className="text-slate-400">Sabit Telefon:</span>
+                    <span className="font-bold text-white">
+                      0322 232 59 78
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950 border border-white/10 flex justify-between">
