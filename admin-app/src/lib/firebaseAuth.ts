@@ -1,9 +1,7 @@
 import {
-  browserSessionPersistence,
   getRedirectResult,
   onAuthStateChanged,
   sendPasswordResetEmail,
-  setPersistence,
   signInWithEmailAndPassword,
   signInWithPopup,
   signInWithRedirect,
@@ -25,16 +23,6 @@ export interface KcbAuthSession {
 }
 
 let inMemorySession: KcbAuthSession | null = null;
-let persistenceReady: Promise<void> | null = null;
-
-function ensurePersistence(): Promise<void> {
-  if (!persistenceReady) {
-    persistenceReady = setPersistence(firebaseAuth, browserSessionPersistence).catch(
-      () => {}
-    );
-  }
-  return persistenceReady;
-}
 
 export function isAuthorizedKcbAdmin(user: User | null): boolean {
   if (!user || !user.email) return false;
@@ -96,11 +84,12 @@ export async function restoreFirebaseSession(): Promise<{
   session: KcbAuthSession | null;
   error?: string;
 }> {
-  await ensurePersistence();
-
-  // Check if returning from signInWithRedirect
+  // Check redirect result with a 3s timeout so the login UI never hangs
   try {
-    const redirectRes = await getRedirectResult(firebaseAuth);
+    const redirectRes = await Promise.race([
+      getRedirectResult(firebaseAuth),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 3000)),
+    ]);
     if (redirectRes?.user) {
       if (!isAuthorizedKcbAdmin(redirectRes.user)) {
         const badEmail = redirectRes.user.email || "bilinmeyen hesap";
@@ -125,7 +114,19 @@ export async function restoreFirebaseSession(): Promise<{
   }
 
   return new Promise((resolve) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        unsub();
+        resolve({ session: null });
+      }
+    }, 3000);
+
     const unsub = onAuthStateChanged(firebaseAuth, async (user) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
       unsub();
       if (!user) {
         inMemorySession = null;
@@ -160,7 +161,8 @@ export async function signInWithGoogleAdmin(): Promise<{
   redirecting?: boolean;
   error?: string;
 }> {
-  await ensurePersistence();
+  // IMPORTANT: Call signInWithPopup synchronously first — no prior await!
+  // Any await before signInWithPopup breaks the browser user-gesture token and triggers popup blocking.
   try {
     const res = await signInWithPopup(firebaseAuth, googleProvider);
     if (!isAuthorizedKcbAdmin(res.user)) {
@@ -178,17 +180,27 @@ export async function signInWithGoogleAdmin(): Promise<{
   } catch (err: unknown) {
     const code = (err as { code?: string })?.code || "";
     if (code === "auth/popup-blocked") {
-      await signInWithRedirect(firebaseAuth, googleProvider);
-      return { ok: false, redirecting: true };
+      try {
+        await signInWithRedirect(firebaseAuth, googleProvider);
+        return { ok: false, redirecting: true };
+      } catch (rErr) {
+        return {
+          ok: false,
+          error:
+            rErr instanceof Error
+              ? `Tarayıcı açılır pencereyi engelledi ve yönlendirme başlatılamadı: ${rErr.message}`
+              : "Tarayıcı açılır pencereyi engelledi. Lütfen normal Chrome/Edge sekmesinde açın veya açılır pencerelere izin verin.",
+        };
+      }
     }
     if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
-      return { ok: false, error: "Google giriş penceresi kapatıldı." };
+      return { ok: false, error: "Google giriş penceresi kapatıldı. Yeniden deneyin." };
     }
     if (code === "auth/unauthorized-domain") {
       return {
         ok: false,
         error:
-          "Bu alan adı Firebase Authentication → Authorized Domains listesinde ekli değil. Lütfen alan adını Firebase Console'dan ekleyin.",
+          "Bu alan adı Firebase Authentication → Authorized Domains listesinde ekli değil. Lütfen kardeslercambalkon.firebaseapp.com ve kardeslercambalkon.web.app alan adlarını ekleyin.",
       };
     }
     if (code === "auth/operation-not-allowed") {
@@ -198,8 +210,15 @@ export async function signInWithGoogleAdmin(): Promise<{
           "Firebase Console → Authentication → Sign-in method bölümünde Google sağlayıcısı aktif edilmelidir.",
       };
     }
+    if (code === "auth/network-request-failed") {
+      return {
+        ok: false,
+        error:
+          "Ağ/DNS hatası: Google kimlik doğrulama sunucusuna ulaşılamadı. DNS veya internet bağlantınızı kontrol edin.",
+      };
+    }
     const msg = err instanceof Error ? err.message : "Google giriş hatası";
-    return { ok: false, error: msg };
+    return { ok: false, error: `${msg}${code ? ` (${code})` : ""}` };
   }
 }
 
@@ -214,7 +233,6 @@ export async function signInWithFirebasePassword(
       error: `Bu panel yalnızca ${KCB_ADMIN_EMAIL} Süper Admin hesabına açıktır.`,
     };
   }
-  await ensurePersistence();
   try {
     const res = await signInWithEmailAndPassword(
       firebaseAuth,

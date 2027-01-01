@@ -1,6 +1,6 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
-import { KCB_ADMIN_EMAIL, KCB_TENANT_ID } from "@/lib/tenant";
+import { KCB_TENANT_ID } from "@/lib/tenant";
 
 export const FIREBASE_CONFIG = {
   apiKey: "AIzaSyC0BoMF2BMGwNU_BeqmqUrNfVLwJKgQwo8",
@@ -23,5 +23,4 @@ export const firebaseAuth = getAuth(firebaseApp);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({
   prompt: "select_account",
-  login_hint: KCB_ADMIN_EMAIL,
 });
