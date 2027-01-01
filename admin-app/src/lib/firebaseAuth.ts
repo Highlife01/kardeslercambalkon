@@ -11,8 +11,9 @@ import {
   type User,
 } from "firebase/auth";
 import { firebaseAuth, googleProvider } from "@/lib/firebase";
+import { KCB_ADMIN_EMAIL, KCB_SESSION_KEY } from "@/lib/tenant";
 
-export const KCB_ADMIN_EMAIL = "cebrailkara@gmail.com";
+export { KCB_ADMIN_EMAIL };
 
 export interface KcbAuthSession {
   idToken: string;
@@ -61,6 +62,13 @@ export function getCurrentAuthSession(): KcbAuthSession | null {
 
 export async function clearFirebaseSession(): Promise<void> {
   inMemorySession = null;
+  if (typeof window !== "undefined") {
+    try {
+      window.sessionStorage.removeItem(KCB_SESSION_KEY);
+    } catch {
+      // ignore
+    }
+  }
   try {
     await signOut(firebaseAuth);
   } catch {

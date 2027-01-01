@@ -177,6 +177,7 @@ service cloud.firestore {
 
     // ═══════════════════════════════════════════════════════════════════
     // B. KARDEŞLER CAM BALKON — Tam İzole Namespace (`kardesler_cambalkon`)
+    //    Zorunlu Kiracı Damgası: tenantId == 'kardeslercambalkon'
     //    Süper Admin: cebrailkara@gmail.com (Google Auth + email_verified)
     // ═══════════════════════════════════════════════════════════════════
     function isKardeslerSuperAdmin() {
@@ -185,51 +186,72 @@ service cloud.firestore {
         && request.auth.token.email == 'cebrailkara@gmail.com';
     }
 
+    function hasValidKcbTenantCreate() {
+      return request.resource.data.tenantId == 'kardeslercambalkon';
+    }
+
+    function hasValidKcbTenantUpdate() {
+      return request.resource.data.tenantId == 'kardeslercambalkon'
+        && (!('tenantId' in resource.data) || request.resource.data.tenantId == resource.data.tenantId);
+    }
+
     function isValidPublicKcbMessage() {
       let d = request.resource.data;
-      return d.keys().hasAll(['name', 'phone', 'message', 'status', 'createdAt'])
+      return d.keys().hasAll(['tenantId', 'name', 'phone', 'message', 'status', 'createdAt'])
         && d.keys().hasOnly([
-          'name', 'phone', 'email', 'subject', 'message', 'source',
+          'tenantId', 'name', 'phone', 'email', 'subject', 'message', 'source',
           'status', 'priority', 'district', 'systemType',
           'estimatedAreaM2', 'quoteAmount', 'paidAmount',
           'paymentMethod', 'appointmentDate', 'assignedTeam',
           'notes', 'createdAt'
         ])
+        && d.tenantId == 'kardeslercambalkon'
         && d.name is string && d.name.size() >= 2 && d.name.size() <= 160
         && d.phone is string && d.phone.size() >= 5 && d.phone.size() <= 40
         && d.message is string && d.message.size() >= 1 && d.message.size() <= 8000
         && d.status == 'new'
+        && (!('priority' in d) || d.priority in ['low', 'normal', 'high', 'urgent'])
         && (!('email' in d) || (d.email is string && d.email.size() <= 200))
         && (!('subject' in d) || (d.subject is string && d.subject.size() <= 240))
         && (!('source' in d) || (d.source is string && d.source.size() <= 160))
+        && (!('district' in d) || (d.district is string && d.district.size() <= 120))
+        && (!('systemType' in d) || (d.systemType is string && d.systemType.size() <= 140))
+        && (!('paymentMethod' in d) || (d.paymentMethod is string && d.paymentMethod.size() <= 80))
+        && (!('appointmentDate' in d) || (d.appointmentDate is string && d.appointmentDate.size() <= 60))
+        && (!('assignedTeam' in d) || (d.assignedTeam is string && d.assignedTeam.size() <= 140))
         && (!('notes' in d) || (d.notes is string && d.notes.size() <= 2000))
+        && (!('estimatedAreaM2' in d) || (d.estimatedAreaM2 is number && d.estimatedAreaM2 >= 0 && d.estimatedAreaM2 <= 10000))
         && (!('quoteAmount' in d) || d.quoteAmount == 0)
-        && (!('paidAmount' in d) || d.paidAmount == 0);
+        && (!('paidAmount' in d) || d.paidAmount == 0)
+        && d.createdAt is string && d.createdAt.size() <= 40;
     }
 
     function isValidPublicKcbB2BApplication() {
       let d = request.resource.data;
-      return d.keys().hasAll(['companyName', 'phone', 'tier', 'status', 'createdAt'])
+      return d.keys().hasAll(['tenantId', 'companyName', 'phone', 'tier', 'status', 'createdAt'])
         && d.keys().hasOnly([
-          'companyName', 'country', 'city', 'contactPerson', 'phone',
+          'tenantId', 'companyName', 'country', 'city', 'contactPerson', 'phone',
           'email', 'vatNumber', 'tier', 'discountPercent', 'annualTargetEUR',
           'preferredSystems', 'incoterm', 'notes', 'status', 'createdAt'
         ])
+        && d.tenantId == 'kardeslercambalkon'
         && d.companyName is string && d.companyName.size() >= 2 && d.companyName.size() <= 160
         && d.phone is string && d.phone.size() >= 5 && d.phone.size() <= 40
         && d.tier in ['standard', 'silver', 'gold', 'exclusive']
         && d.status == 'pending'
         && (!('email' in d) || (d.email is string && d.email.size() <= 200))
-        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 2000));
+        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 2000))
+        && d.createdAt is string && d.createdAt.size() <= 40;
     }
 
     function isValidPublicKcbTelemetryEvent() {
       let d = request.resource.data;
-      return d.keys().hasAll(['type', 'label', 'path', 'timestamp'])
+      return d.keys().hasAll(['tenantId', 'type', 'label', 'path', 'timestamp'])
         && d.keys().hasOnly([
-          'type', 'label', 'targetUrl', 'path', 'source',
+          'tenantId', 'type', 'label', 'targetUrl', 'path', 'source',
           'device', 'lang', 'consent', 'sessionId', 'timestamp'
         ])
+        && d.tenantId == 'kardeslercambalkon'
         && d.type in [
           'page_view', 'whatsapp_click', 'phone_click',
           'quote_click', 'form_submit', 'cta_click', 'consent_update'
@@ -237,41 +259,55 @@ service cloud.firestore {
         && d.label is string && d.label.size() >= 1 && d.label.size() <= 140
         && d.path is string && d.path.size() >= 1 && d.path.size() <= 240
         && d.timestamp is string && d.timestamp.size() <= 40
+        && (!('source' in d) || (d.source is string && d.source.size() <= 100))
+        && (!('device' in d) || d.device in ['Mobil', 'Masaüstü', 'Tablet'])
+        && (!('lang' in d) || (d.lang is string && d.lang.size() <= 16))
+        && (!('consent' in d) || d.consent in ['granted', 'essential_only', 'pending'])
         && (!('sessionId' in d) || (d.sessionId is string && d.sessionId.size() <= 64))
         && (!('targetUrl' in d) || (d.targetUrl is string && d.targetUrl.size() <= 300));
     }
 
     match /kardesler_cambalkon/messages/items/{itemId} {
-      allow create: if isKardeslerSuperAdmin() || isValidPublicKcbMessage();
-      allow read, update, delete: if isKardeslerSuperAdmin();
+      allow create: if (isKardeslerSuperAdmin() && hasValidKcbTenantCreate()) || isValidPublicKcbMessage();
+      allow read, delete: if isKardeslerSuperAdmin();
+      allow update: if isKardeslerSuperAdmin() && hasValidKcbTenantUpdate();
     }
 
     match /kardesler_cambalkon/b2b_applications/items/{appId} {
-      allow create: if isKardeslerSuperAdmin() || isValidPublicKcbB2BApplication();
-      allow read, update, delete: if isKardeslerSuperAdmin();
+      allow create: if (isKardeslerSuperAdmin() && hasValidKcbTenantCreate()) || isValidPublicKcbB2BApplication();
+      allow read, delete: if isKardeslerSuperAdmin();
+      allow update: if isKardeslerSuperAdmin() && hasValidKcbTenantUpdate();
     }
 
     match /kardesler_cambalkon/telemetry_events/items/{eventId} {
-      allow create: if isKardeslerSuperAdmin() || isValidPublicKcbTelemetryEvent();
+      allow create: if (isKardeslerSuperAdmin() && hasValidKcbTenantCreate()) || isValidPublicKcbTelemetryEvent();
       allow read, delete: if isKardeslerSuperAdmin();
       allow update: if false;
     }
 
     match /kardesler_cambalkon/system_prices_doc {
       allow read: if true;
-      allow write: if isKardeslerSuperAdmin();
+      allow create: if isKardeslerSuperAdmin() && hasValidKcbTenantCreate();
+      allow update: if isKardeslerSuperAdmin() && hasValidKcbTenantUpdate();
+      allow delete: if isKardeslerSuperAdmin();
     }
 
     match /kardesler_cambalkon/visitor_analytics_v1 {
-      allow read, write: if isKardeslerSuperAdmin();
+      allow read, delete: if isKardeslerSuperAdmin();
+      allow create: if isKardeslerSuperAdmin() && hasValidKcbTenantCreate();
+      allow update: if isKardeslerSuperAdmin() && hasValidKcbTenantUpdate();
     }
 
     match /kardesler_cambalkon/suppliers_doc {
-      allow read, write: if isKardeslerSuperAdmin();
+      allow read, delete: if isKardeslerSuperAdmin();
+      allow create: if isKardeslerSuperAdmin() && hasValidKcbTenantCreate();
+      allow update: if isKardeslerSuperAdmin() && hasValidKcbTenantUpdate();
     }
 
     match /kardesler_cambalkon/b2b_partners_doc {
-      allow read, write: if isKardeslerSuperAdmin();
+      allow read, delete: if isKardeslerSuperAdmin();
+      allow create: if isKardeslerSuperAdmin() && hasValidKcbTenantCreate();
+      allow update: if isKardeslerSuperAdmin() && hasValidKcbTenantUpdate();
     }
 
     match /kardesler_cambalkon/{document=**} {

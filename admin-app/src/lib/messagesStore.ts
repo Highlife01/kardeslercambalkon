@@ -1,6 +1,7 @@
 // 100% Cloud Firestore Data Store (No localStorage, No Mock Data, Firebase Auth Isolated)
 import { recordClickEvent } from "@/lib/analyticsStore";
 import { getValidFirebaseIdToken } from "@/lib/firebaseAuth";
+import { KCB_FIRESTORE_BASE_URL, KCB_TENANT_ID } from "@/lib/tenant";
 
 export type MessageStatus =
   | "new"
@@ -117,8 +118,7 @@ export interface SupplierTransaction {
   createdAt: string;
 }
 
-const FIRESTORE_BASE_URL =
-  "https://firestore.googleapis.com/v1/projects/osgb-c8120/databases/(default)/documents/kardesler_cambalkon";
+const FIRESTORE_BASE_URL = KCB_FIRESTORE_BASE_URL;
 const MESSAGES_COLLECTION_URL = `${FIRESTORE_BASE_URL}/messages/items`;
 const B2B_APPLICATIONS_URL = `${FIRESTORE_BASE_URL}/b2b_applications/items`;
 const SUPPLIERS_doc_URL = `${FIRESTORE_BASE_URL}/suppliers_doc`;
@@ -324,6 +324,11 @@ async function readPayloadDoc<T>(
     const res = await fetch(docUrl, { method: "GET", headers, cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
+      const docTenant = data?.fields?.tenantId?.stringValue;
+      if (docTenant && docTenant !== KCB_TENANT_ID) {
+        recordCloudFailure("İzolasyon ihlali engellendi", "Farklı kiracı verisi");
+        return fallback;
+      }
       const raw = data?.fields?.payload?.stringValue;
       recordCloudSuccess();
       if (raw) {
@@ -350,6 +355,7 @@ async function writePayloadDoc(docUrl: string, payload: unknown): Promise<boolea
       headers,
       body: JSON.stringify({
         fields: {
+          tenantId: { stringValue: KCB_TENANT_ID },
           payload: { stringValue: JSON.stringify(payload) },
           updatedAt: { stringValue: new Date().toISOString() },
         },
@@ -439,6 +445,7 @@ export async function submitB2BApplication(input: {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         fields: {
+          tenantId: { stringValue: KCB_TENANT_ID },
           companyName: { stringValue: input.companyName.trim().slice(0, 160) },
           country: { stringValue: (input.country || "International").trim().slice(0, 100) },
           city: { stringValue: (input.city || "-").trim().slice(0, 100) },
@@ -485,7 +492,12 @@ export async function fetchB2BApplicationsFromCloud(): Promise<B2BApplicationRec
       return memoryB2BApplications;
     }
     const data = await res.json();
-    const docs: B2BApplicationRecord[] = (data.documents || []).map(
+    const docs: B2BApplicationRecord[] = (data.documents || [])
+      .filter((doc: FirestoreDocument) => {
+        const dt = doc.fields?.tenantId?.stringValue;
+        return !dt || dt === KCB_TENANT_ID;
+      })
+      .map(
       (doc: FirestoreDocument) => {
         const parts = String(doc.name || "").split("/");
         const id = parts[parts.length - 1];
@@ -625,6 +637,7 @@ function inferAreaFromText(message: string): number {
 function toFirestoreFields(msg: Omit<IdealMessage, "id">) {
   return {
     fields: {
+      tenantId: { stringValue: KCB_TENANT_ID },
       name: { stringValue: msg.name || "" },
       phone: { stringValue: msg.phone || "" },
       email: { stringValue: msg.email || "" },
@@ -664,6 +677,9 @@ function fromFirestoreDoc(doc: FirestoreDocument | null | undefined): IdealMessa
   const parts = String(doc.name).split("/");
   const id = parts[parts.length - 1];
   const f = doc.fields;
+  if (f.tenantId?.stringValue && f.tenantId.stringValue !== KCB_TENANT_ID) {
+    return null;
+  }
   const subject = f.subject?.stringValue || "İletişim Formu";
   const message = f.message?.stringValue || "";
 
@@ -904,6 +920,9 @@ export async function updateContactMessage(
   }
 
   if (maskParams.length === 0) return true;
+
+  maskParams.push("updateMask.fieldPaths=tenantId");
+  fields.tenantId = { stringValue: KCB_TENANT_ID };
 
   try {
     const headers = await buildRequestHeaders(true);

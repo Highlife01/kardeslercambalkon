@@ -1,5 +1,10 @@
 // 100% Real-Time Cloud Firestore Click & Visitor Telemetry Store (Zero localStorage, Isolated Write-Only Intake)
 import { getValidFirebaseIdToken } from "@/lib/firebaseAuth";
+import {
+  KCB_FIRESTORE_BASE_URL,
+  KCB_SESSION_KEY,
+  KCB_TENANT_ID,
+} from "@/lib/tenant";
 
 export type ConsentStatus = "granted" | "essential_only" | "pending";
 
@@ -54,10 +59,8 @@ export interface VisitorAnalyticsSummary {
   recentSessionIds?: string[];
 }
 
-const FIRESTORE_ANALYTICS_DOC_URL =
-  "https://firestore.googleapis.com/v1/projects/osgb-c8120/databases/(default)/documents/kardesler_cambalkon/visitor_analytics_v1";
-const FIRESTORE_TELEMETRY_QUEUE_URL =
-  "https://firestore.googleapis.com/v1/projects/osgb-c8120/databases/(default)/documents/kardesler_cambalkon/telemetry_events/items";
+const FIRESTORE_ANALYTICS_DOC_URL = `${KCB_FIRESTORE_BASE_URL}/visitor_analytics_v1`;
+const FIRESTORE_TELEMETRY_QUEUE_URL = `${KCB_FIRESTORE_BASE_URL}/telemetry_events/items`;
 
 declare global {
   interface Window {
@@ -102,10 +105,10 @@ export function clearAnalyticsMemory(): void {
 function getTabSessionId(): string {
   if (typeof window === "undefined") return "srv";
   try {
-    const existing = window.sessionStorage.getItem("kcb_visitor_sid_v1");
+    const existing = window.sessionStorage.getItem(KCB_SESSION_KEY);
     if (existing) return existing;
     const generated = `sid_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    window.sessionStorage.setItem("kcb_visitor_sid_v1", generated);
+    window.sessionStorage.setItem(KCB_SESSION_KEY, generated);
     return generated;
   } catch {
     return `sid_${Date.now()}`;
@@ -257,6 +260,7 @@ async function pushPublicTelemetryEvent(event: {
   if (typeof window === "undefined") return;
   try {
     const fields: Record<string, { stringValue: string }> = {
+      tenantId: { stringValue: KCB_TENANT_ID },
       type: { stringValue: event.type },
       label: { stringValue: event.label.slice(0, 140) || "Etkinlik" },
       path: { stringValue: (event.path || "/").slice(0, 240) },
@@ -355,6 +359,9 @@ export async function syncVisitorAnalyticsFromCloud(): Promise<VisitorAnalyticsS
         docIdsToDelete.push(docId);
 
         const f = doc.fields;
+        if (f.tenantId?.stringValue && f.tenantId.stringValue !== KCB_TENANT_ID) {
+          continue;
+        }
         const evType = (f.type?.stringValue || "cta_click") as
           | TelemetryEventType
           | "consent_update";
@@ -465,6 +472,7 @@ async function persistAnalyticsToCloud(summary: VisitorAnalyticsSummary): Promis
       },
       body: JSON.stringify({
         fields: {
+          tenantId: { stringValue: KCB_TENANT_ID },
           payload: { stringValue: JSON.stringify(summary) },
           updatedAt: { stringValue: new Date().toISOString() },
         },
@@ -541,6 +549,8 @@ export function initGoogleConsentMode(): void {
 
 export function loadAndTriggerGA4(lang: string): void {
   if (typeof window === "undefined") return;
+  const p = window.location.pathname || "/";
+  if (p.startsWith("/dashboard") || p.startsWith("/admin")) return;
 
   const envObj =
     (import.meta as unknown as { env?: Record<string, string | undefined> })

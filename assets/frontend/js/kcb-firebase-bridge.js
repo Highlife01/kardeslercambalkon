@@ -3,6 +3,7 @@
   var pathname = window.location.pathname || "/";
   if (pathname.startsWith("/dashboard") || pathname.startsWith("/admin")) return;
 
+  var TENANT_ID = "kardeslercambalkon";
   var BASE =
     "https://firestore.googleapis.com/v1/projects/osgb-c8120/databases/(default)/documents/kardesler_cambalkon";
   var TELEMETRY_URL = BASE + "/telemetry_events/items";
@@ -65,6 +66,7 @@
   function pushEvent(type, label, targetUrl) {
     try {
       var fields = {
+        tenantId: { stringValue: TENANT_ID },
         type: { stringValue: type },
         label: { stringValue: String(label || "Etkinlik").slice(0, 140) },
         path: { stringValue: String(pathname || "/").slice(0, 240) },
@@ -151,6 +153,7 @@
 
         var payload = {
           fields: {
+            tenantId: { stringValue: TENANT_ID },
             name: { stringValue: name.slice(0, 160) },
             phone: { stringValue: phone.slice(0, 40) },
             email: { stringValue: email.slice(0, 200) },
