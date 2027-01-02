@@ -14,5 +14,22 @@ export default defineConfig({
     outDir: path.resolve(__dirname, "../dashboard"),
     emptyOutDir: true,
     sourcemap: false,
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react": ["react", "react-dom", "react-router-dom", "react-helmet-async"],
+          "vendor-firebase": ["firebase/app", "firebase/auth"],
+          "vendor-charts": ["recharts"],
+          "vendor-ui": [
+            "lucide-react",
+            "@radix-ui/react-accordion",
+            "@radix-ui/react-slider",
+            "@radix-ui/react-slot",
+            "@radix-ui/react-toast",
+          ],
+        },
+      },
+    },
   },
 });
